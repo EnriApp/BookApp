@@ -1,0 +1,19 @@
+<div class="mb-4"><a href="/{{resource}}" class="text-decoration-none">← Volver a {{title}}</a></div>
+<div class="form-card">
+  <span class="eyebrow">MANTENIMIENTO</span><h1 class="h2 mt-2">{{title}}</h1>
+  <p class="text-secondary">Completa todos los campos requeridos.</p>
+  {{#if errorMessage}}<div class="alert alert-danger">{{errorMessage}}</div>{{/if}}
+  <form method="POST" action="{{action}}">
+    {{#each fields}}
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{name}}">{{label}}</label>
+        {{#if (eq type "textarea")}}
+          <textarea class="form-control" id="{{name}}" name="{{name}}" rows="4" required>{{value}}</textarea>
+        {{else}}
+          <input class="form-control" id="{{name}}" name="{{name}}" type="{{type}}" value="{{value}}" required>
+        {{/if}}
+      </div>
+    {{/each}}
+    <div class="d-flex gap-2 mt-4"><a href="/{{resource}}" class="btn btn-outline-secondary">Volver atrás</a><button class="btn btn-primary" type="submit">{{submitLabel}}</button></div>
+  </form>
+</div>

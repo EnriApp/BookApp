@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import * as controller from '../controllers/book.controller.js';
+const router = Router();
+router.get('/', controller.index);
+router.get('/new', controller.createForm);
+router.post('/', controller.create);
+router.get('/:id/edit', controller.editForm);
+router.put('/:id', controller.update);
+router.get('/:id/delete', controller.confirmDelete);
+router.delete('/:id', controller.destroy);
+export default router;

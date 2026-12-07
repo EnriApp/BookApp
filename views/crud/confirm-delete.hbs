@@ -1,0 +1,8 @@
+<div class="confirm-card">
+  <div class="confirm-icon">!</div><span class="eyebrow">CONFIRMACIÓN</span>
+  <h1 class="h3 mt-2">{{question}}</h1>
+  <p class="text-secondary">Registro: <strong>{{displayName}}</strong></p>
+  <form method="POST" action="/{{resource}}/{{record.id}}?_method=DELETE" class="d-flex justify-content-center gap-2 mt-4">
+    <a href="/{{resource}}" class="btn btn-outline-secondary">Cancelar</a><button class="btn btn-danger" type="submit">Aceptar, eliminar</button>
+  </form>
+</div>

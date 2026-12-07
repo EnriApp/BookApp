@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { createCrudController } from '../controllers/crud.controller.js';
+const router = Router();
+const controller = createCrudController('authors');
+router.get('/', controller.index);
+router.get('/new', controller.createForm);
+router.post('/', controller.create);
+router.get('/:id/edit', controller.editForm);
+router.put('/:id', controller.update);
+router.get('/:id/delete', controller.confirmDelete);
+router.delete('/:id', controller.destroy);
+export default router;

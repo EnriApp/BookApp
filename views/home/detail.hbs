@@ -1,0 +1,23 @@
+<div class="mb-4"><a href="/" class="text-decoration-none">← Volver al catálogo</a></div>
+<div class="row g-5 align-items-start">
+  <div class="col-md-4 col-lg-3">
+    <img class="detail-cover shadow" src="{{book.coverUrl}}" alt="Portada de {{book.title}}" onerror="this.src='https://placehold.co/400x600?text=Sin+portada'">
+  </div>
+  <div class="col-md-8 col-lg-9">
+    <span class="eyebrow">DETALLE DEL LIBRO</span>
+    <h1 class="display-6 fw-bold mt-2">{{book.title}}</h1>
+    <p class="text-secondary fs-5">{{book.Author.name}}</p>
+    <div class="detail-panel mt-4">
+      <div class="detail-row"><span>Año de publicación</span><strong>{{book.publicationYear}}</strong></div>
+      <div class="detail-row"><span>Categoría</span><strong>{{book.Category.name}}</strong></div>
+      <div class="detail-row"><span>Autor</span><strong>{{book.Author.name}}</strong></div>
+      <div class="detail-row"><span>Editorial</span><strong>{{book.Publisher.name}}</strong></div>
+      <div class="detail-row"><span>País de la editorial</span><strong>{{book.Publisher.country}}</strong></div>
+      <div class="detail-row"><span>Teléfono de la editorial</span><strong>{{book.Publisher.phone}}</strong></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <a class="btn btn-primary" href="/books/{{book.id}}/edit">Editar libro</a>
+      <a class="btn btn-outline-secondary" href="/books">Mantenimiento</a>
+    </div>
+  </div>
+</div>

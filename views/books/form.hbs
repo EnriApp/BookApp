@@ -1,0 +1,26 @@
+<div class="mb-4"><a href="/books" class="text-decoration-none">← Volver a libros</a></div>
+<div class="form-card">
+  <span class="eyebrow">MANTENIMIENTO DE LIBROS</span><h1 class="h2 mt-2">{{title}}</h1>
+  <p class="text-secondary">Completa la información solicitada.</p>
+  {{#if errorMessage}}<div class="alert alert-danger">{{errorMessage}}</div>{{/if}}
+  {{#if missingOptions.length}}
+    <div class="alert alert-warning">No puedes crear o editar libros porque faltan {{#each missingOptions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}. Registra primero esos datos desde el menú.</div>
+  {{/if}}
+  {{#if currentCover}}<div class="mb-3"><label class="form-label">Portada actual</label><br><img class="form-cover" src="{{currentCover}}" alt="Portada actual" onerror="this.style.display='none'"></div>{{/if}}
+  <form method="POST" action="{{action}}">
+    {{#each fields}}
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{name}}">{{label}}</label>
+        {{#if (eq type "select")}}
+          <select class="form-select" id="{{name}}" name="{{name}}" required>
+            <option value="">Selecciona una opción</option>
+            {{#each options}}<option value="{{id}}" {{#if (eq id ../value)}}selected{{/if}}>{{name}}</option>{{/each}}
+          </select>
+        {{else}}
+          <input class="form-control" id="{{name}}" name="{{name}}" type="{{type}}" value="{{value}}" {{#if required}}required{{/if}} {{#if (eq type "number")}}min="1" max="2100"{{/if}}>
+        {{/if}}
+      </div>
+    {{/each}}
+    <div class="d-flex gap-2 mt-4"><a href="/books" class="btn btn-outline-secondary">Volver atrás</a><button class="btn btn-primary" type="submit" {{#unless canSave}}disabled{{/unless}}>{{submitLabel}}</button></div>
+  </form>
+</div>
