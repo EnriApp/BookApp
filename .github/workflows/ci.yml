@@ -28,5 +28,8 @@ jobs:
       - name: Verificar sintaxis
         run: npm run check
 
+      - name: Análisis estático con ESLint
+        run: npm run lint
+
       - name: Ejecutar pruebas automatizadas
         run: npm test

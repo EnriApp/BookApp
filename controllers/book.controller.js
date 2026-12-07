@@ -54,11 +54,11 @@ export async function create(req, res, next) {
   try {
     const options = await getOptions();
     const missing = missingOptions(options);
-    if (missing.length) return res.status(422).render('books/form', {
+    if (missing.length) {return res.status(422).render('books/form', {
       title: 'Crear libro', action: '/books', method: 'POST',
       fields: bookFields(req.body, options), submitLabel: 'Crear libro',
       missingOptions: missing, canSave: false
-    });
+    });}
 
     await Book.create({
       title: (req.body.title || '').trim(),
@@ -86,7 +86,7 @@ export async function create(req, res, next) {
 export async function editForm(req, res, next) {
   try {
     const [book, options] = await Promise.all([Book.findByPk(req.params.id), getOptions()]);
-    if (!book) return res.redirect('/books');
+    if (!book) {return res.redirect('/books');}
     const missing = missingOptions(options);
     res.render('books/form', {
       title: 'Editar libro', action: `/books/${book.id}?_method=PUT`, method: 'POST',
@@ -100,15 +100,15 @@ export async function editForm(req, res, next) {
 export async function update(req, res, next) {
   try {
     const book = await Book.findByPk(req.params.id);
-    if (!book) return res.redirect('/books');
+    if (!book) {return res.redirect('/books');}
     const options = await getOptions();
     const missing = missingOptions(options);
-    if (missing.length) return res.status(422).render('books/form', {
+    if (missing.length) {return res.status(422).render('books/form', {
       title: 'Editar libro', action: `/books/${book.id}?_method=PUT`, method: 'POST',
       fields: bookFields({ ...book.toJSON(), ...req.body }, options),
       submitLabel: 'Guardar cambios', missingOptions: missing, canSave: false,
       currentCover: book.coverUrl
-    });
+    });}
     await book.update({
       title: (req.body.title || '').trim(),
       publicationYear: Number(req.body.publicationYear),
@@ -136,7 +136,7 @@ export async function update(req, res, next) {
 export async function confirmDelete(req, res, next) {
   try {
     const book = await Book.findByPk(req.params.id);
-    if (!book) return res.redirect('/books');
+    if (!book) {return res.redirect('/books');}
     res.render('books/confirm-delete', { title: 'Eliminar libro', book });
   } catch (error) { next(error); }
 }
@@ -144,7 +144,7 @@ export async function confirmDelete(req, res, next) {
 export async function destroy(req, res, next) {
   try {
     const book = await Book.findByPk(req.params.id);
-    if (book) await book.destroy();
+    if (book) {await book.destroy();}
     res.redirect('/books');
   } catch (error) { next(error); }
 }

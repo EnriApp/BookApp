@@ -9,8 +9,8 @@ export async function index(req, res, next) {
       : [];
 
     const where = {};
-    if (search) where.title = { [Op.like]: `%${search}%` };
-    if (categoryIds.length) where.categoryId = { [Op.in]: categoryIds };
+    if (search) {where.title = { [Op.like]: `%${search}%` };}
+    if (categoryIds.length) {where.categoryId = { [Op.in]: categoryIds };}
 
     const [books, categories] = await Promise.all([
       Book.findAll({
@@ -37,9 +37,9 @@ export async function detail(req, res, next) {
     const book = await Book.findByPk(req.params.id, {
       include: [Category, Author, Publisher]
     });
-    if (!book) return res.status(404).render('errors/error', {
+    if (!book) {return res.status(404).render('errors/error', {
       title: 'Libro no encontrado', message: 'El libro solicitado no existe.'
-    });
+    });}
     res.render('home/detail', { title: book.title, book });
   } catch (error) { next(error); }
 }

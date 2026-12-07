@@ -46,7 +46,7 @@ const configs = {
 
 function configFor(resource) {
   const config = configs[resource];
-  if (!config) throw new Error(`Mantenimiento desconocido: ${resource}`);
+  if (!config) {throw new Error(`Mantenimiento desconocido: ${resource}`);}
   return config;
 }
 
@@ -89,7 +89,7 @@ export function createCrudController(resource) {
     async create(req, res, next) {
       try {
         const values = {};
-        for (const field of config.fields) values[field.name] = (req.body[field.name] || '').trim();
+        for (const field of config.fields) {values[field.name] = (req.body[field.name] || '').trim();}
         await Model.create(values);
         req.sessionMessage = `${singular[0].toUpperCase()}${singular.slice(1)} creada correctamente.`;
         res.redirect(`/${resource}`);
@@ -108,7 +108,7 @@ export function createCrudController(resource) {
     async editForm(req, res, next) {
       try {
         const record = await Model.findByPk(req.params.id);
-        if (!record) return res.redirect(`/${resource}`);
+        if (!record) {return res.redirect(`/${resource}`);}
         res.render('crud/form', {
           title: `Editar ${singular}`, resource, singular,
           action: `/${resource}/${record.id}?_method=PUT`, method: 'POST',
@@ -120,9 +120,9 @@ export function createCrudController(resource) {
     async update(req, res, next) {
       try {
         const record = await Model.findByPk(req.params.id);
-        if (!record) return res.redirect(`/${resource}`);
+        if (!record) {return res.redirect(`/${resource}`);}
         const values = {};
-        for (const field of config.fields) values[field.name] = (req.body[field.name] || '').trim();
+        for (const field of config.fields) {values[field.name] = (req.body[field.name] || '').trim();}
         await record.update(values);
         res.redirect(`/${resource}`);
       } catch (error) {
@@ -142,7 +142,7 @@ export function createCrudController(resource) {
     async confirmDelete(req, res, next) {
       try {
         const record = await Model.findByPk(req.params.id);
-        if (!record) return res.redirect(`/${resource}`);
+        if (!record) {return res.redirect(`/${resource}`);}
         res.render('crud/confirm-delete', {
           title: `Eliminar ${singular}`, resource, record,
           displayName: record.name, question: `¿Está seguro que desea eliminar esta ${singular}?`
@@ -153,7 +153,7 @@ export function createCrudController(resource) {
     async destroy(req, res, next) {
       try {
         const record = await Model.findByPk(req.params.id);
-        if (record) await record.destroy();
+        if (record) {await record.destroy();}
         res.redirect(`/${resource}`);
       } catch (error) {
         if (error.name === 'SequelizeForeignKeyConstraintError') {
