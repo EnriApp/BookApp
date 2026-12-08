@@ -1,0 +1,17 @@
+
+services:
+  bookapp:
+    image: bookapp:1.0
+    container_name: bookapp-container
+    restart: unless-stopped
+    ports:
+      - "6070:6070"
+    environment:
+      NODE_ENV: production
+      PORT: 6070
+    volumes:
+      - bookapp-data:/app/database
+
+volumes:
+  bookapp-data:
+    external: true
